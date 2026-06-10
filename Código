@@ -1,0 +1,46 @@
+# Instalar DeepFace
+!pip install deepface
+
+from deepface import DeepFace
+from google.colab import files
+
+# Upload da imagem
+uploaded = files.upload()
+
+# Obtém o nome da imagem
+img_path = list(uploaded.keys())[0]
+
+# Análise completa
+resultado = DeepFace.analyze(
+    img_path=img_path,
+    actions=['age', 'gender', 'race', 'emotion'],
+    enforce_detection=True
+)
+
+# Se retornar uma lista, pega o primeiro rosto
+if isinstance(resultado, list):
+    resultado = resultado[0]
+
+print("=" * 50)
+print("RESULTADOS DA ANÁLISE FACIAL")
+print("=" * 50)
+
+print(f"\nIdade estimada: {resultado['age']} anos")
+
+print(f"\nGênero predominante: {resultado['dominant_gender']}")
+
+print(f"\nEtnia predominante: {resultado['dominant_race']}")
+
+print(f"\nEmoção predominante: {resultado['dominant_emotion']}")
+
+print("\n--- Probabilidades das Emoções ---")
+for emocao, valor in resultado['emotion'].items():
+    print(f"{emocao}: {valor:.2f}%")
+
+print("\n--- Probabilidades das Etnias ---")
+for etnia, valor in resultado['race'].items():
+    print(f"{etnia}: {valor:.2f}%")
+
+print("\n--- Probabilidades dos Gêneros ---")
+for genero, valor in resultado['gender'].items():
+    print(f"{genero}: {valor:.2f}%")
